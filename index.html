@@ -269,6 +269,47 @@
         </section>
 
         <section class="section">
+            <h2 class="section-title">Stash (временное сохранение)</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">Сохранение изменений</div>
+                    <div class="card-syntax">git stash</div>
+                    <div class="card-description">Временно сохраняет незакоммиченные изменения и возвращает рабочую директорию к состоянию последнего коммита</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Восстановление и удаление</div>
+                    <div class="card-syntax">git stash pop</div>
+                    <div class="card-description">Восстанавливает последние сохранённые изменения из stash и удаляет их из списка stash</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Список сохранений</div>
+                    <div class="card-syntax">git stash list</div>
+                    <div class="card-description">Показывает список всех сохранённых stash</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Восстановление без удаления</div>
+                    <div class="card-syntax">git stash apply</div>
+                    <div class="card-description">Восстанавливает изменения из stash, но не удаляет их из списка</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Сохранение с сообщением</div>
+                    <div class="card-syntax">git stash save "сообщение"</div>
+                    <div class="card-description">Сохраняет изменения с указанным описательным сообщением</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Удаление stash</div>
+                    <div class="card-syntax">git stash drop</div>
+                    <div class="card-description">Удаляет последний stash из списка без восстановления изменений</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
             <h2 class="section-title">Работа с удалённым репозиторием</h2>
             <div class="cards-grid">
                 <div class="card">
