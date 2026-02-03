@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шпаргалка по Git</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card-syntax {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #e83e8c;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            word-break: break-all;
+        }
+
+        .card-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+            margin-top: 50px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Шпаргалка по Git</h1>
+            <p class="subtitle">Основные команды для работы с системой контроля версий</p>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">Основные команды</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">Инициализация репозитория</div>
+                    <div class="card-syntax">git init</div>
+                    <div class="card-description">Создаёт новый Git репозиторий в текущей директории</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Добавление файлов</div>
+                    <div class="card-syntax">git add &lt;файл&gt;</div>
+                    <div class="card-description">Добавляет файл в индекс (staging area) для следующего коммита</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Добавление всех файлов</div>
+                    <div class="card-syntax">git add .</div>
+                    <div class="card-description">Добавляет все изменённые файлы в индекс</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Создание коммита</div>
+                    <div class="card-syntax">git commit -m "сообщение"</div>
+                    <div class="card-description">Создаёт коммит с указанным сообщением</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Статус репозитория</div>
+                    <div class="card-syntax">git status</div>
+                    <div class="card-description">Показывает состояние рабочей директории и индекса</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">История коммитов</div>
+                    <div class="card-syntax">git log</div>
+                    <div class="card-description">Выводит историю коммитов в текущей ветке</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Различия</div>
+                    <div class="card-syntax">git diff</div>
+                    <div class="card-description">Показывает изменения в файлах, которые ещё не добавлены в индекс</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Отмена изменений</div>
+                    <div class="card-syntax">git restore &lt;файл&gt;</div>
+                    <div class="card-description">Отменяет изменения в рабочей директории</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Удаление из индекса</div>
+                    <div class="card-syntax">git restore --staged &lt;файл&gt;</div>
+                    <div class="card-description">Убирает файл из индекса, но сохраняет изменения в рабочей директории</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Ветвление</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">Список веток</div>
+                    <div class="card-syntax">git branch</div>
+                    <div class="card-description">Показывает список всех локальных веток</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Создание ветки</div>
+                    <div class="card-syntax">git branch &lt;имя&gt;</div>
+                    <div class="card-description">Создаёт новую ветку с указанным именем</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Переключение ветки</div>
+                    <div class="card-syntax">git checkout &lt;ветка&gt;</div>
+                    <div class="card-description">Переключается на указанную ветку</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Создание и переключение</div>
+                    <div class="card-syntax">git checkout -b &lt;имя&gt;</div>
+                    <div class="card-description">Создаёт новую ветку и сразу переключается на неё</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Switch (новый способ)</div>
+                    <div class="card-syntax">git switch &lt;ветка&gt;</div>
+                    <div class="card-description">Переключается на указанную ветку (Git 2.23+)</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Слияние веток</div>
+                    <div class="card-syntax">git merge &lt;ветка&gt;</div>
+                    <div class="card-description">Сливает указанную ветку в текущую</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Удаление ветки</div>
+                    <div class="card-syntax">git branch -d &lt;ветка&gt;</div>
+                    <div class="card-description">Удаляет указанную ветку (безопасное удаление)</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Принудительное удаление</div>
+                    <div class="card-syntax">git branch -D &lt;ветка&gt;</div>
+                    <div class="card-description">Принудительно удаляет ветку, даже если она не слита</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Rebase</div>
+                    <div class="card-syntax">git rebase &lt;ветка&gt;</div>
+                    <div class="card-description">Перемещает коммиты текущей ветки на вершину указанной ветки</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Работа с удалённым репозиторием</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">Клонирование репозитория</div>
+                    <div class="card-syntax">git clone &lt;url&gt;</div>
+                    <div class="card-description">Клонирует удалённый репозиторий в текущую директорию</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Список удалённых репозиториев</div>
+                    <div class="card-syntax">git remote -v</div>
+                    <div class="card-description">Показывает список настроенных удалённых репозиториев</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Добавление удалённого репозитория</div>
+                    <div class="card-syntax">git remote add &lt;имя&gt; &lt;url&gt;</div>
+                    <div class="card-description">Добавляет удалённый репозиторий с указанным именем</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Отправка изменений</div>
+                    <div class="card-syntax">git push &lt;remote&gt; &lt;ветка&gt;</div>
+                    <div class="card-description">Отправляет коммиты в удалённый репозиторий</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Push в origin</div>
+                    <div class="card-syntax">git push origin main</div>
+                    <div class="card-description">Отправляет изменения в ветку main удалённого репозитория origin</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Получение изменений</div>
+                    <div class="card-syntax">git pull &lt;remote&gt; &lt;ветка&gt;</div>
+                    <div class="card-description">Загружает изменения из удалённого репозитория и сливает их</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Загрузка без слияния</div>
+                    <div class="card-syntax">git fetch &lt;remote&gt;</div>
+                    <div class="card-description">Загружает изменения из удалённого репозитория без слияния</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Удаление удалённой ветки</div>
+                    <div class="card-syntax">git push origin --delete &lt;ветка&gt;</div>
+                    <div class="card-description">Удаляет ветку в удалённом репозитории</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Отслеживание ветки</div>
+                    <div class="card-syntax">git push -u origin &lt;ветка&gt;</div>
+                    <div class="card-description">Отправляет ветку и устанавливает отслеживание удалённой ветки</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Шпаргалка по Git © 2024</p>
+        </footer>
+    </div>
+</body>
+</html>
